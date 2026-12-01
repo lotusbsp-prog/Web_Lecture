@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글자 수 확인</title>
+</head>
+<body>
+
+    <h1>자기소개 작성하기</h1>
+
+    <textarea id="message"
+              rows="5"
+              cols="40"
+              placeholder="자기소개를 입력하세요."></textarea>
+
+    <p id="count">0 / 50자</p>
+    <p id="warning"></p>
+
+    <button id="reset">초기화</button>
+
+    <script>
+        let message = document.querySelector("#message");
+        let count = document.querySelector("#count");
+        let warning = document.querySelector("#warning");
+        let resetBtn = document.querySelector("#reset");
+
+        function updateCount() {
+            let length = message.value.length;
+
+            count.textContent = length + " / 50자";
+
+            if (length > 50) {
+                count.style.color = "red";
+                warning.textContent = "글자 수를 초과했습니다!";
+                warning.style.color = "red";
+            } else {
+                count.style.color = "black";
+                warning.textContent = "";
+            }
+        }
+
+        // 텍스트 입력 이벤트
+        message.addEventListener("input", function() {
+            updateCount();
+        });
+
+        // 입력 영역 선택 이벤트
+        message.addEventListener("focus", function() {
+            message.style.backgroundColor = "lightyellow";
+        });
+
+        // 입력 영역 선택 해제 이벤트
+        message.addEventListener("blur", function() {
+            message.style.backgroundColor = "white";
+        });
+
+        // 초기화 버튼 이벤트
+        resetBtn.addEventListener("click", function() {
+            message.value = "";
+            updateCount();
+        });
+
+    </script>
+
+</body>
+</html>

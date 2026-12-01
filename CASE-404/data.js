@@ -1,4 +1,3 @@
-/* NEXUS 가상 직원 데이터 */
 let employees = [
   {id:'EMP-001',name:'김도윤',department:'개발팀',position:'팀장',status:'재직',email:'doyun@nexus.com',joinDate:'2020-03-02',device:'NX-PC-1042',card:'본인 보유'},
   {id:'EMP-002',name:'이서연',department:'인사팀',position:'대리',status:'재직',email:'seoyeon@nexus.com',joinDate:'2022-05-16',device:'NX-PC-1187',card:'본인 보유'},
@@ -10,7 +9,6 @@ let employees = [
   {id:'EMP-047',name:'윤재현',department:'개발팀',position:'선임 연구원',status:'비활성',email:'jaehyun@nexus.com',joinDate:'2020-08-24',device:'NX-NB-2108 (회수)',card:'2026-11-13 18:10 회수 (회수 담당: 박지훈) / 보안팀 반납 기록 없음'}
 ];
 
-/* 회사 출입 기록 */
 let accessRecords = [
   {id:'LOG-001',employeeId:'EMP-001',date:'2026-11-15',time:'18:20',location:'본관 1층',type:'퇴실'},
   {id:'LOG-002',employeeId:'EMP-002',date:'2026-11-15',time:'20:47',location:'본관 1층',type:'퇴실'},
@@ -24,7 +22,6 @@ let accessRecords = [
   {id:'LOG-010',employeeId:'EMP-003',date:'2026-11-16',time:'00:12',location:'연구동 3층',type:'입실'}
 ];
 
-/* 사내 메신저 대화 */
 let conversations = [
   {id:'CHAT-001',title:'인사팀',preview:'신규 관리자 업무 안내',messages:[
     {sender:'이서연',time:'2026-11-16 09:00',text:'안녕하세요. NEXUS 인사팀입니다.'},
@@ -48,10 +45,6 @@ let conversations = [
     {sender:'최민석',time:'2026-11-16 08:42',text:'업무와 관련된 자료만 열람해 주시기 바랍니다.'}
   ]}
 ];
-
-/* ===================================
-   보안 로그 데이터
-=================================== */
 
 let securityLogs = [
     {

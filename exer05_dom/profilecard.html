@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로필 카드 꾸미기</title>
+
+    <style>
+        #card {
+            width: 300px;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            background-color: #add8e6;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>나만의 프로필 카드 만들기</h1>
+
+    이름:
+    <input type="text" id="name" value="홍길동">
+    <br>
+
+    자기소개:
+    <textarea id="intro">안녕하세요!</textarea>
+    <br>
+
+    배경색:
+    <input type="color" id="color" value="#add8e6">
+    <br>
+
+    글자 크기:
+    <select id="size">
+        <option value="16px">16px</option>
+        <option value="20px" selected>20px</option>
+        <option value="24px">24px</option>
+        <option value="30px">30px</option>
+    </select>
+    <br>
+
+    <button id="reset">초기화</button>
+
+    <div id="card">
+        <h2 id="profileName">홍길동</h2>
+        <p id="profileIntro">안녕하세요!</p>
+    </div>
+
+    <script>
+        let nameInput = document.querySelector("#name");
+        let introInput = document.querySelector("#intro");
+        let colorInput = document.querySelector("#color");
+        let sizeSelect = document.querySelector("#size");
+        let resetBtn = document.querySelector("#reset");
+
+        let card = document.querySelector("#card");
+        let profileName = document.querySelector("#profileName");
+        let profileIntro = document.querySelector("#profileIntro");
+
+        // 이름 입력 이벤트
+        nameInput.addEventListener("input", function() {
+            profileName.textContent = nameInput.value;
+        });
+
+        // 자기소개 입력 이벤트
+        introInput.addEventListener("input", function() {
+            profileIntro.textContent = introInput.value;
+        });
+
+        // 배경색 변경 이벤트
+        colorInput.addEventListener("input", function() {
+            card.style.backgroundColor = colorInput.value;
+        });
+
+        // 글자 크기 변경 이벤트
+        sizeSelect.addEventListener("change", function() {
+            card.style.fontSize = sizeSelect.value;
+        });
+
+        // 초기화 버튼 이벤트
+        resetBtn.addEventListener("click", function() {
+            nameInput.value = "홍길동";
+            introInput.value = "안녕하세요!";
+            colorInput.value = "#add8e6";
+            sizeSelect.value = "20px";
+
+            profileName.textContent = nameInput.value;
+            profileIntro.textContent = introInput.value;
+            card.style.backgroundColor = colorInput.value;
+            card.style.fontSize = sizeSelect.value;
+        });
+    </script>
+
+</body>
+</html>

@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CASE 404 | NEXUS 관리자 시스템</title>
-    <!-- CSS 연결 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- 로그인 화면 -->
     <div id="login-page">
         <div class="login-window">
             <div class="window-title">NEXUS 사내 업무 시스템</div>
@@ -35,7 +33,6 @@
         <p class="login-footer">COPYRIGHT © 2026 NEXUS Technologies. ALL RIGHTS RESERVED.</p>
     </div>
 
-    <!-- 관리자 페이지 접속 로딩 화면 -->
     <div id="loading-page" style="display: none;">
         <div class="loading-container">
             <h2 id="loading-welcome"></h2>
@@ -43,9 +40,7 @@
         </div>
     </div>
 
-    <!-- 관리자 페이지 -->
     <div id="admin-page" style="display: none;">
-        <!-- 상단 영역 -->
         <header class="top-bar">
             <h1>NEXUS <span>통합관리 그룹웨어</span></h1>
             <div class="user-area"><span id="welcome-message"></span><button id="logout-button">로그아웃</button></div>
@@ -59,7 +54,6 @@
             <button class="menu-btn" data-page="report">추리 보고서</button>
         </nav>
 
-        <!-- 좌측 정보 영역 -->
         <aside class="sidebar">
             <div class="side-box">
                 <h3>내 정보</h3>
@@ -83,11 +77,21 @@
             </div>
         </aside>
 
-        <!-- 관리자 메인 영역 -->
         <div class="admin-main">
-            <!-- 업무 홈 -->
             <main id="dashboard-page" class="content-page">
                 <div class="page-title"><h2>업무 홈</h2><p>HOME &gt; 업무 홈</p></div>
+                <section class="panel mission">
+                    <h3>[긴급] 첫 업무 지시 <span>보낸 사람: 보안팀장 정하린</span></h3>
+                    <p>11월 15일 밤부터 다음 날 새벽까지, <strong>비활성 상태인 윤재현 선임 연구원</strong>의 계정과 출입카드 사용 기록이 남았습니다.</p>
+                    <p class="mission-goal">목표: 이 계정을 실제로 사용한 사람을 찾아, 결정적 증거와 함께 <strong>추리 보고서</strong>를 제출하세요.</p>
+                    <table class="mission-table">
+                        <tr><th>직원 관리</th><td>직원의 상태와 지급 정보를 확인합니다.</td></tr>
+                        <tr><th>출입 기록</th><td>누가 언제 어디에 출입했는지 확인합니다.</td></tr>
+                        <tr><th>보안 로그</th><td>계정으로 어떤 작업을 했는지 확인합니다.</td></tr>
+                        <tr><th>사내 메신저</th><td>직원들이 나눈 대화를 확인합니다.</td></tr>
+                    </table>
+                    <p>상단 메뉴에서 기록을 조사하고, <strong>조회</strong> 버튼으로 상세 내용을 열어 서로 비교하세요. 이 지시는 업무 홈에서 다시 볼 수 있습니다.</p>
+                </section>
                 <section class="panel memo">
                     <h3>인수인계 메모 <span>작성자: 전임 관리자</span></h3>
                     <p id="task-message"></p>
@@ -123,7 +127,6 @@
                 </section>
             </main>
 
-            <!-- 직원 관리 -->
             <section id="employees-page" class="content-page" style="display: none;">
                 <div class="page-title"><h2>직원 관리</h2><p>HOME &gt; 직원 관리</p></div>
                 <div class="panel"><h3>직원 검색</h3>
@@ -148,13 +151,11 @@
                 </div>
             </section>
 
-            <!-- 출입 기록 -->
             <section id="access-page" class="content-page" style="display: none;">
                 <div class="page-title"><h2>출입 기록 관리</h2><p>HOME &gt; 출입 기록</p></div>
                 <div class="panel"><h3>출입 기록 검색</h3>
                     <div class="search-row">
                         <input type="text" id="access-search-input" placeholder="전체 이름 또는 사번 입력">
-                        <!-- 날짜 선택 -->
                         <select id="access-date"><option value="">전체 날짜</option><option value="2026-11-15">2026-11-15</option><option value="2026-11-16">2026-11-16</option></select>
                         <select id="access-type"><option value="전체">전체 유형</option><option value="입실">입실</option><option value="퇴실">퇴실</option></select>
                         <button id="access-reset" class="gray-button">초기화</button>
@@ -170,7 +171,6 @@
                 </div>
             </section>
 
-            <!-- 사내 메신저 -->
             <section id="messages-page" class="content-page" style="display: none;">
                 <div class="page-title"><h2>사내 메신저</h2><p>HOME &gt; 사내 메신저</p></div>
                 <div class="messenger-container">
@@ -186,30 +186,24 @@
                 </div>
             </section>
 
-            
-        <!-- 보안 로그 화면 -->
         <section id="security-page" class="content-page" style="display: none;">
 
-            <!-- 페이지 제목 -->
             <div class="page-title">
                 <h2>보안 로그 관리</h2>
                 <p>HOME &gt; 보안 로그</p>
             </div>
 
-            <!-- 보안 로그 검색 -->
             <div class="panel">
                 <h3>보안 로그 검색</h3>
 
                 <div class="security-search">
 
-                    <!-- 계정 검색 -->
                     <input
                         type="text"
                         id="security-search-input"
                         placeholder="전체 사번 (예: EMP-001)"
                     >
 
-                    <!-- 로그 유형 선택 -->
                     <select id="security-type">
                         <option value="전체">전체 유형</option>
                         <option value="로그인">로그인</option>
@@ -218,7 +212,6 @@
                         <option value="권한 변경">권한 변경</option>
                     </select>
 
-                    <!-- 초기화 버튼 -->
                     <button id="security-reset" class="gray-button">
                         초기화
                     </button>
@@ -228,7 +221,6 @@
                 <p id="security-count" class="result-count"></p>
             </div>
 
-            <!-- 보안 로그 목록 -->
             <div class="panel">
                 <h3>시스템 기록</h3>
 
@@ -246,13 +238,11 @@
                             </tr>
                         </thead>
 
-                        <!-- JavaScript로 로그 생성 -->
                         <tbody id="security-list"></tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- 로그 상세정보 -->
             <div id="security-detail" class="panel" style="display: none;">
 
                 <h3>로그 상세정보</h3>
@@ -266,7 +256,6 @@
 
         </section>
 
-        <!-- 추리 보고서 화면 -->
         <section id="report-page" class="content-page" style="display: none;">
             <div class="page-title"><h2>추리 보고서</h2><p>HOME &gt; 추리 보고서</p></div>
 
@@ -309,7 +298,6 @@
                 <button id="report-submit" class="submit-button">보고서 제출</button>
             </div>
 
-            <!-- 정답 엔딩 -->
             <div id="report-success" class="panel ending-success" style="display: none;">
                 <h3>조사 완료 - 사건의 전말</h3>
                 <p>보고서가 승인되었습니다. 계정을 사용한 사람은 <strong>박지훈 과장</strong>이었습니다.</p>
@@ -326,7 +314,6 @@
                 <button id="report-finish" class="gray-button">업무 종료 (로그아웃)</button>
             </div>
 
-            <!-- 오답 -->
             <div id="report-fail" class="warning-panel" style="display: none;">
                 <h3>보고서 반려 - 재조사 필요</h3>
                 <p>선택한 내용만으로는 결론을 확정할 수 없습니다. 기록의 시간과 계정, 장비 정보를 다시 대조해 주세요.</p>
@@ -337,7 +324,21 @@
         </div>
     </div>
 
-    <!-- JavaScript 연결: 데이터 파일을 먼저 불러오기 -->
+    <div id="news-popup" style="display: none;">
+        <div class="news-window">
+            <div class="window-title">NEXUS 사내뉴스 | 2026년 11월 16일</div>
+            <article class="news-body">
+                <h2>차세대 연구 성과 발표 앞둬… 사내 평가에도 관심</h2>
+                <p>NEXUS Technologies 개발팀이 차세대 연구 성과 발표를 앞두고 있다. 이번 결과는 사내 성과 평가에도 반영될 예정이어서 관심이 모이고 있다.</p>
+                <ul>
+                    <li><strong>단신</strong> 연구동 일부 구역의 야간 출입 기록 확인 중</li>
+                    <li><strong>단신</strong> 탕비실 냉장고 정리 안내, 이름 없는 음식은 폐기</li>
+                </ul>
+                <button id="news-close" class="submit-button">닫고 업무 시작</button>
+            </article>
+        </div>
+    </div>
+
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>

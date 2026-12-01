@@ -1,6 +1,3 @@
-/* ===================================
-   로그인 및 관리자 페이지 전환
-=================================== */
 let playerName = '';
 
 let loginPage = document.getElementById('login-page');
@@ -9,8 +6,8 @@ let adminPage = document.getElementById('admin-page');
 let usernameInput = document.getElementById('username');
 let passwordInput = document.getElementById('password');
 let loginError = document.getElementById('login-error');
+let newsPopup = document.getElementById('news-popup');
 
-/* 로그인: 비밀번호는 입력 여부만 확인 */
 function login() {
     if (usernameInput.value == '') {
         loginError.textContent = '사원ID를 입력해주세요.';
@@ -26,7 +23,6 @@ function login() {
     }
 }
 
-/* 점을 . .. ... 순서로 반복하다가 약 4초 뒤 이동 */
 function startLoading() {
     let message = document.getElementById('loading-message');
     let dots = '.';
@@ -49,7 +45,6 @@ function startLoading() {
     }, 400);
 }
 
-/* 관리자 페이지로 이동 */
 function enterAdmin() {
     loadingPage.style.display = 'none';
     adminPage.style.display = 'block';
@@ -57,10 +52,15 @@ function enterAdmin() {
     document.getElementById('side-name').textContent = playerName;
     document.getElementById('task-message').textContent = playerName + '님, 먼저 직원 데이터베이스를 확인해 주세요.';
     showPage('dashboard');
+    newsPopup.style.display = 'block';
 }
 
-/* 로그아웃 */
+function closeNews() {
+    newsPopup.style.display = 'none';
+}
+
 function logout() {
+    closeNews();
     resetEmployees();
     resetAccess();
     resetSecurity();
@@ -73,9 +73,6 @@ function logout() {
     loginPage.style.display = 'block';
 }
 
-/* ===================================
-   관리자 메뉴 전환
-=================================== */
 let menuButtons = document.querySelectorAll('.menu-btn');
 let contentPages = document.querySelectorAll('.content-page');
 
@@ -100,7 +97,6 @@ for (let i = 0; i < menuButtons.length; i++) {
     };
 }
 
-/* 사번으로 직원 정보 찾기 */
 function getEmployee(employeeId) {
     let result;
     for (let i = 0; i < employees.length; i++) {
@@ -111,9 +107,6 @@ function getEmployee(employeeId) {
     return result;
 }
 
-/* ===================================
-   직원 관리: 검색, 필터, 상세 조회
-=================================== */
 let employeeSearch = document.getElementById('employee-search-input');
 let departmentFilter = document.getElementById('department-filter');
 let employeeDetail = document.getElementById('employee-detail');
@@ -152,7 +145,6 @@ function showEmployees() {
     document.getElementById('employee-list').innerHTML = output;
     document.getElementById('employee-count').textContent = '검색 결과: ' + count + '명';
 
-    /* 새로 만든 버튼에 클릭 이벤트 연결 */
     let buttons = document.querySelectorAll('.employee-btn');
     for (let i = 0; i < buttons.length; i++) {
         buttons[i].onclick = function () {
@@ -188,9 +180,6 @@ function resetEmployees() {
     searchEmployees();
 }
 
-/* ===================================
-   출입 기록: 검색, 날짜, 유형
-=================================== */
 let accessSearch = document.getElementById('access-search-input');
 let accessDate = document.getElementById('access-date');
 let accessType = document.getElementById('access-type');
@@ -271,9 +260,6 @@ function resetAccess() {
     searchAccess();
 }
 
-/* ===================================
-   사내 메신저: 대화방 검색 및 열람
-=================================== */
 let chatSearch = document.getElementById('chat-search');
 let selectedChat = '';
 
@@ -339,9 +325,6 @@ function resetChat() {
     showChatList();
 }
 
-/* ===================================
-   보안 로그 관리
-=================================== */
 let securitySearch = document.getElementById('security-search-input');
 let securityType = document.getElementById('security-type');
 let securityDetail = document.getElementById('security-detail');
@@ -415,9 +398,6 @@ function resetSecurity() {
     searchSecurity();
 }
 
-/* ===================================
-   추리 보고서: 제출과 엔딩
-=================================== */
 let reportCulprit = document.getElementById('report-culprit');
 let reportEvidence = document.getElementById('report-evidence');
 let reportError = document.getElementById('report-error');
@@ -430,7 +410,6 @@ function hideReportResult() {
     reportFail.style.display = 'none';
 }
 
-/* 두 항목이 모두 맞아야 정답 */
 function submitReport() {
     hideReportResult();
     if (reportCulprit.value == '' || reportEvidence.value == '') {
@@ -448,11 +427,9 @@ function resetReport() {
     hideReportResult();
 }
 
-/* ===================================
-   버튼과 입력창 이벤트 연결
-=================================== */
 document.getElementById('login-button').onclick = login;
 document.getElementById('logout-button').onclick = logout;
+document.getElementById('news-close').onclick = closeNews;
 
 employeeSearch.onkeyup = searchEmployees;
 departmentFilter.onchange = searchEmployees;
@@ -487,7 +464,6 @@ document.getElementById('report-retry').onclick = function () {
     showPage('dashboard');
 };
 
-/* 초기 화면 데이터 출력 */
 showEmployees();
 showAccessRecords();
 showChatList();
